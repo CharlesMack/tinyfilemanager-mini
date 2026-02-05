@@ -1,3 +1,30 @@
+# Mini edition
+Bootstrap‑modal rename dialog.
+A basic editor view for text / html / css / js / json files (with Save + Cancel).
+
+Small helper script to open the modal with the selected file’s name.
+
+Together, it gives you a full‑featured, per‑user explorer that can navigate folders, create/delete/rename, edit files, direct‑link and download, 
+
+Each authenticated user sees only their own workspace.
+They can create, edit, and upload files within that directory.
+They cannot navigate above assistant/{user_id}/.
+Unsafe upload and viewing features are stripped out.
+
+
+Control	Description
+Workspace Isolation	User can only reach their own directory /boingai/assistant/{user_id}. All fm_clean_path() calls still apply, preventing ../ escapes.
+File Restrictions	Upload limited to images, text, logs, doc types, and listed video/audio formats.
+Hidden/System Files Blocked	No .env, .git, .php exposure.
+No Remote URL Uploads, no chmod, no external doc viewers	Removes SSRF and permission escalation risk.
+Secure Sessions	Cookie flags prevent theft via JS or unencrypted traffic.
+HTTPS Enforcement	If desired, add this near top:
+if (empty($_SERVER['HTTPS']) || $_SERVER['HTTPS'] === 'off') {
+    header('HTTP/1.1 403 Forbidden');
+    exit('HTTPS required');
+}
+
+##
 # Tiny File Manager
 
 [![Live demo](https://img.shields.io/badge/Live-Demo-brightgreen.svg?style=flat-square)](https://tinyfilemanager.github.io/demo/)
